@@ -1,3 +1,5 @@
+/* eslint-disable unicorn/prefer-minimal-ternary */
+/* eslint-disable unicorn/prefer-observer-apis */
 /* eslint-disable react-you-might-not-need-an-effect/no-event-handler */
 /* eslint-disable react/set-state-in-effect */
 /* eslint-disable react-you-might-not-need-an-effect/no-derived-state */
@@ -237,7 +239,7 @@ function HighlightRoot<T extends React.ElementType = "div">(props: HighlightProp
 		const onScroll = () => {
 			if (!activeValue) return;
 			const activeEl = container.querySelector<HTMLElement>(
-				`[data-value="${activeValue}"][data-highlight="true"]`
+				`[data-value="${CSS.escape(activeValue)}"][data-highlight="true"]`
 			);
 			if (activeEl) safeSetBoundsRef.current?.(activeEl.getBoundingClientRect());
 		};
@@ -366,16 +368,6 @@ function getNonOverridingDataAttributes(
 	}, {});
 }
 
-type ExtendedChildProps = React.ComponentProps<"div"> & {
-	"data-active"?: string;
-	"data-disabled"?: boolean;
-	"data-highlight"?: boolean;
-	"data-slot"?: string;
-	"data-value"?: string;
-	id?: string;
-	ref?: React.Ref<HTMLElement>;
-};
-
 type HighlightItemProps<T extends React.ElementType = "div"> = PolymorphicProps<
 	T,
 	{
@@ -396,6 +388,15 @@ type HighlightItemProps<T extends React.ElementType = "div"> = PolymorphicProps<
 function HighlightItem<T extends React.ElementType = "div">(
 	props: HighlightItemProps<T>
 ): React.ReactNode {
+	type ExtendedChildProps = React.ComponentProps<"div"> & {
+		"data-active"?: string;
+		"data-disabled"?: boolean;
+		"data-highlight"?: boolean;
+		"data-slot"?: string;
+		"data-value"?: string;
+		id?: string;
+		ref?: React.Ref<HTMLElement>;
+	};
 	const {
 		activeClassName,
 		as: Component = "div",
@@ -653,9 +654,4 @@ function HighlightItem<T extends React.ElementType = "div">(
 		:	children;
 }
 
-export {
-	HighlightRoot as Root,
-	HighlightItem as Item,
-	// eslint-disable-next-line react-refresh/only-export-components
-	useHighlightContext,
-};
+export { HighlightRoot as Root, HighlightItem as Item, useHighlightContext };

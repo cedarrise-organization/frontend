@@ -22,7 +22,7 @@ type DialogProps = React.ComponentProps<typeof DialogPrimitive.Root>;
 function DialogRoot(props: DialogProps) {
 	const {
 		defaultOpen: defaultOpenProp,
-		// eslint-disable-next-line ts-eslint/unbound-method
+
 		onOpenChange: onOpenChangeProp,
 		open: openProp,
 		...restOfProps
@@ -185,6 +185,5 @@ export {
 	DialogFooter as Footer,
 	DialogTitle as Title,
 	DialogDescription as Description,
-	// eslint-disable-next-line react-refresh/only-export-components
 	useDialogContext,
 };

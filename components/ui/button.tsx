@@ -15,7 +15,6 @@ export type ButtonProps = InferProps<"button">
 		}
 	>;
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const buttonVariants = tv({
 	base: "flex items-center justify-center gap-2",
 

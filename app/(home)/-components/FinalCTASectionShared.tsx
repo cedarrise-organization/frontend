@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/filename-case -- File does not follow expected naming convention. */
 "use client";
 
 import type { InferProps } from "@zayne-labs/toolkit-react/utils";

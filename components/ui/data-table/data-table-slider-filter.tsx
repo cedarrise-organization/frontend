@@ -9,11 +9,6 @@ import { shadcnButtonVariants } from "../constants";
 import * as Popover from "../popover";
 import { Separator } from "../separator";
 
-type Range = {
-	max: number;
-	min: number;
-};
-
 type RangeValue = [number, number];
 
 function getIsValidRange(value: unknown): value is RangeValue {
@@ -45,6 +40,10 @@ type DataTableSliderFilterProps<TData> = {
 };
 
 export function DataTableSliderFilter<TData>({ column, title }: DataTableSliderFilterProps<TData>) {
+	type Range = {
+		max: number;
+		min: number;
+	};
 	const id = useId();
 
 	const columnFilterValue = parseValuesAsNumbers(column.getFilterValue());

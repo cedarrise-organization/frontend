@@ -1,0 +1,5 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+   - "@zayne-labs/*"
+
+strictDepBuilds: false

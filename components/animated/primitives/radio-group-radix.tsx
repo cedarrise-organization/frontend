@@ -127,8 +127,6 @@ export {
 	RadioGroupRoot as Root,
 	RadioGroupItem as Item,
 	RadioGroupIndicator as Indicator,
-	// eslint-disable-next-line react-refresh/only-export-components
 	useRadioGroupContext,
-	// eslint-disable-next-line react-refresh/only-export-components
 	useRadioGroupItemContext,
 };

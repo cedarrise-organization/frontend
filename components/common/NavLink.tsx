@@ -31,8 +31,7 @@ export function NavLink<TRouteType extends string = AppRoutes>(
 
 	const resolvedHref = typeof href === "function" ? href({ pathname: pathname as never }) : href;
 
-	const isActive =
-		isString(resolvedHref) ? pathname === resolvedHref : pathname === resolvedHref.pathname;
+	const isActive = pathname === (isString(resolvedHref) ? resolvedHref : resolvedHref.pathname);
 
 	const resolvedChildren = isFunction(children) ? children({ isActive }) : children;
 

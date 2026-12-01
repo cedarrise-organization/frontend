@@ -52,6 +52,7 @@ declare namespace __next_route_internal_types__ {
     | `/admin/dashboard/tracker-forms/tacots/exit-completion` // ../../../app/(protected)/admin/dashboard/tracker-forms/tacots/exit-completion/page.tsx
     | `/admin/dashboard/tracker-forms/tacots/student-tracking` // ../../../app/(protected)/admin/dashboard/tracker-forms/tacots/student-tracking/page.tsx
     | `/admin/dashboard/users` // ../../../app/(protected)/admin/dashboard/users/page.tsx
+    | `/apple-icon.png` // ../../../app/apple-icon.png
     | `/auth/admin/signin` // ../../../app/auth/admin/signin/page.tsx
     | `/blog` // ../../../app/(home)/blog/page.tsx
     | `/capacity-building` // ../../../app/(home)/capacity-building/page.tsx
@@ -61,6 +62,7 @@ declare namespace __next_route_internal_types__ {
     | `/get-involved/volunteer` // ../../../app/(home)/get-involved/volunteer/page.tsx
     | `/get-involved/volunteer/feedback` // ../../../app/(home)/get-involved/volunteer/feedback/page.tsx
     | `/get-involved/volunteer/register` // ../../../app/(home)/get-involved/volunteer/register/page.tsx
+    | `/icon.png` // ../../../app/icon.png
     | `/social-initiatives/ash` // ../../../app/(home)/social-initiatives/ash/page.tsx
     | `/social-initiatives/ash-online/register` // ../../../app/(home)/social-initiatives/ash-online/register/page.tsx
     | `/social-initiatives/ash/feedback` // ../../../app/(home)/social-initiatives/ash/feedback/page.tsx

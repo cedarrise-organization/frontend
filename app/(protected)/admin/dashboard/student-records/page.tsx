@@ -24,11 +24,6 @@ import { Main } from "../-components/Main";
 
 type Program = "ash" | "tacots";
 
-type StudentRecord = {
-	id: string;
-	name: string;
-};
-
 const STUDENT_RECORD_TABS = [
 	{ label: "ASH", value: "ash" },
 	{ label: "TACOTS", value: "tacots" },
@@ -81,6 +76,10 @@ function StudentRecordsPage() {
 }
 
 function StudentRecordsTable(props: { program: Program }) {
+	type StudentRecord = {
+		id: string;
+		name: string;
+	};
 	const { program } = props;
 	const queryKeys = getStudentTableQueryKeys(program);
 	const [search] = useQueryState(queryKeys.search, parseAsString.withDefault(""));

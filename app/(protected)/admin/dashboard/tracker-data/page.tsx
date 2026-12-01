@@ -990,6 +990,7 @@ const getTextColumn = <TRecord extends TrackerRecord>(
 	id: string,
 	label: string,
 	accessorFn: (row: TRecord) => unknown,
+	// eslint-disable-next-line unicorn/prefer-options-parameter -- positional flag shared by ~30 column call sites
 	enableColumnFilter = true,
 	options?: { truncate?: boolean }
 ): ColumnDef<TRecord> => {

@@ -227,7 +227,7 @@ function TimePicker(props: TimePickerProps) {
 					const hour24 = (hourNumber % 12) + (isPM ? 12 : 0);
 					const oppositeHour24 = (hour24 + 12) % 24;
 
-					hourRange.includes(hour24) ? newDate.setHours(hour24) : newDate.setHours(oppositeHour24);
+					newDate.setHours(hourRange.includes(hour24) ? hour24 : oppositeHour24);
 					break;
 				}
 
@@ -285,9 +285,9 @@ function TimePicker(props: TimePickerProps) {
 							key={hour}
 							type="button"
 							data-selected={
-								hourVariant === "12-hour" ?
-									resolve12HourVariant(dateValue.getHours()) === hour
-								:	dateValue.getHours() === hour
+								(hourVariant === "12-hour" ?
+									resolve12HourVariant(dateValue.getHours())
+								:	dateValue.getHours()) === hour
 							}
 							className={cnMerge(
 								"aspect-square shrink-0",

@@ -23,8 +23,6 @@ import { ashStudentsLookupQuery } from "@/lib/react-query/queryOptions";
 
 const AshAttendanceSchema = backendApiSchemaRoutes["@post/forms/ash/attendance"].body;
 
-type AshAttendanceFormData = z.infer<typeof AshAttendanceSchema>;
-
 function AshWeeklyActivityAttendancePage() {
 	return (
 		<Main bg="transparent" className="items-center gap-10 lg:gap-[64px]">
@@ -43,7 +41,7 @@ function AshWeeklyActivityAttendanceForm() {
 	const { data: students = [] } = useQuery(ashStudentsLookupQuery());
 	const studentOptions = students.map((student) => ({ label: student.name, value: student.id }));
 
-	const form = useForm<AshAttendanceFormData>({
+	const form = useForm({
 		defaultValues: {
 			programReview: "",
 			sessionDate: "",

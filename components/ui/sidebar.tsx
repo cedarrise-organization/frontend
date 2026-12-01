@@ -866,6 +866,5 @@ export {
 	SidebarRoot as Root,
 	SidebarSeparator as Separator,
 	SidebarTrigger as Trigger,
-	// eslint-disable-next-line react-refresh/only-export-components
 	useSidebarContext,
 };

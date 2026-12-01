@@ -19,12 +19,6 @@ import {
 } from "../-components/DashboardDataTableShared";
 import { Main } from "../-components/Main";
 
-type ReceiptsQueryResult = Awaited<
-	ReturnType<NonNullable<ReturnType<typeof generalReceiptsQuery>["queryFn"]>>
->;
-
-type ReceiptRecord = ReceiptsQueryResult["data"][number];
-
 const RECEIPTS_TABLE_QUERY_KEYS = {
 	filters: "receiptsFilters",
 	joinOperator: "receiptsJoinOperator",
@@ -44,6 +38,11 @@ const RECEIPT_SORT_OPTIONS = ReceiptSortByOptions.map((option) => ({
 }));
 
 function ReceiptsPage() {
+	type ReceiptsQueryResult = Awaited<
+		ReturnType<NonNullable<ReturnType<typeof generalReceiptsQuery>["queryFn"]>>
+	>;
+
+	type ReceiptRecord = ReceiptsQueryResult["data"][number];
 	const [search] = useQueryState(RECEIPTS_TABLE_QUERY_KEYS.search, parseAsString.withDefault(""));
 
 	const receiptsQuery = useDashboardDataTableQueryState({

@@ -1,3 +1,5 @@
+/* eslint-disable unicorn/no-computed-property-existence-check */
+/* eslint-disable unicorn/prefer-minimal-ternary */
 "use client";
 
 import { css } from "@zayne-labs/toolkit-core";

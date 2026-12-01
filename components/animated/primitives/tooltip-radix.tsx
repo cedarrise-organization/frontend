@@ -189,6 +189,5 @@ export {
 	TooltipPortal as Portal,
 	TooltipContent as Content,
 	TooltipArrow as Arrow,
-	// eslint-disable-next-line react-refresh/only-export-components
 	useTooltipContext,
 };

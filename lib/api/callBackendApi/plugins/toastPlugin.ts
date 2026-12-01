@@ -1,11 +1,10 @@
 import type {
 	CallApiResultErrorVariant,
 	CallApiResultSuccessVariant,
-	ErrorContext,
+	GetCallApiContext,
 	RequestContext,
-	SuccessContext,
 } from "@zayne-labs/callapi";
-import { definePlugin, isHTTPError } from "@zayne-labs/callapi/utils";
+import { definePluginWithContext, isHTTPError } from "@zayne-labs/callapi/utils";
 import { isBrowser, toArray } from "@zayne-labs/toolkit-core";
 import { isArray, isFunction, isObject, isString } from "@zayne-labs/toolkit-type-helpers";
 import { toast } from "sonner";
@@ -59,7 +58,13 @@ const getHTTPErrorMessages = (errorData: BaseApiErrorResponse) => {
 };
 
 export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
-	const getToastMetaAndDerivatives = (ctx: RequestContext<{ Meta: ToastPluginMeta }>) => {
+	type ToastContext = GetCallApiContext<{
+		Data: BaseApiSuccessResponse;
+		ErrorData: BaseApiErrorResponse;
+		Meta: ToastPluginMeta;
+	}>;
+
+	const getToastMetaAndDerivatives = (ctx: RequestContext<ToastContext>) => {
 		const toastMeta =
 			toastOptions ? { ...toastOptions, ...ctx.options.meta?.toast } : ctx.options.meta?.toast;
 
@@ -82,14 +87,10 @@ export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
 					}
 
 					const isRouteExcluded =
-						entry.routesExclude ?
-							entry.routesExclude.some((pattern) => isPathnameMatchingRoute(pattern))
-						:	false;
+						entry.routesExclude?.some((pattern) => isPathnameMatchingRoute(pattern)) ?? false;
 
 					const isRouteIncluded =
-						entry.routesInclude ?
-							entry.routesInclude.some((pattern) => isPathnameMatchingRoute(pattern))
-						:	true;
+						entry.routesInclude?.some((pattern) => isPathnameMatchingRoute(pattern)) ?? true;
 
 					return !isRouteExcluded && isRouteIncluded;
 				})
@@ -102,9 +103,9 @@ export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
 			const { customErrorMessage } = toastMeta ?? {};
 
 			if (customErrorMessage) {
-				return isFunction(customErrorMessage) ?
-						toArray(customErrorMessage(error))
-					:	toArray(customErrorMessage);
+				return toArray(
+					isFunction(customErrorMessage) ? customErrorMessage(error) : customErrorMessage
+				);
 			}
 
 			if (isHTTPError(error)) {
@@ -120,9 +121,9 @@ export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
 			const { customSuccessMessage } = toastMeta ?? {};
 
 			if (customSuccessMessage) {
-				return isFunction(customSuccessMessage) ?
-						toArray(customSuccessMessage(data))
-					:	toArray(customSuccessMessage);
+				return toArray(
+					isFunction(customSuccessMessage) ? customSuccessMessage(data) : customSuccessMessage
+				);
 			}
 
 			return toArray(data.message);
@@ -136,13 +137,13 @@ export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
 		};
 	};
 
-	return definePlugin({
+	return definePluginWithContext<ToastContext>()({
 		id: "toast-plugin",
 		name: "toastPlugin",
 
 		// eslint-disable-next-line perfectionist/sort-objects
 		hooks: {
-			onError: (ctx: ErrorContext<{ ErrorData: BaseApiErrorResponse }>) => {
+			onError: (ctx) => {
 				if (!isBrowser()) return;
 
 				const { resolveErrorToastMessages, shouldEndpointBeSkipped, toastMeta } =
@@ -161,10 +162,10 @@ export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
 
 				const errorMessages = resolveErrorToastMessages(ctx.error);
 
-				errorMessages.forEach((message) => toast.error(message));
+				for (const message of errorMessages) toast.error(message);
 			},
 
-			onSuccess: (ctx: SuccessContext<{ Data: BaseApiSuccessResponse }>) => {
+			onSuccess: (ctx) => {
 				if (!isBrowser()) return;
 
 				const { resolveSuccessToastMessages, shouldEndpointBeSkipped, toastMeta } =
@@ -180,7 +181,7 @@ export const toastPlugin = (toastOptions?: ToastPluginMeta["toast"]) => {
 
 				const successMessages = resolveSuccessToastMessages(ctx.data);
 
-				successMessages.forEach((message) => toast.success(message));
+				for (const message of successMessages) toast.success(message);
 			},
 		},
 	});

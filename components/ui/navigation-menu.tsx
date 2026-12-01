@@ -51,7 +51,7 @@ function NavigationMenuItem({
 	);
 }
 
-const navigationMenuTriggerStyle = tv({
+export const navigationMenuTriggerStyle = tv({
 	base: `group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5
 	py-1.5 text-sm font-medium transition-all outline-none hover:bg-shadcn-muted focus:bg-shadcn-muted
 	focus-visible:ring-3 focus-visible:ring-shadcn-ring/50 focus-visible:outline-1
@@ -180,6 +180,4 @@ export {
 	NavigationMenuLink as Link,
 	NavigationMenuIndicator as Indicator,
 	NavigationMenuViewport as Viewport,
-	// eslint-disable-next-line react-refresh/only-export-components
-	navigationMenuTriggerStyle,
 };

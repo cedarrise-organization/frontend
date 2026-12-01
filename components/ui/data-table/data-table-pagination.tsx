@@ -34,7 +34,7 @@ export function DataTablePagination<TData>({
 				<div className="flex items-center space-x-2">
 					<p className="text-sm font-medium whitespace-nowrap">Rows per page</p>
 					<Select.Root
-						value={`${table.getState().pagination.pageSize}`}
+						value={String(table.getState().pagination.pageSize)}
 						onValueChange={(value: string) => {
 							table.setPageSize(Number(value));
 						}}
@@ -44,7 +44,7 @@ export function DataTablePagination<TData>({
 						</Select.Trigger>
 						<Select.Content side="top">
 							{pageSizeOptions.map((pageSize) => (
-								<Select.Item key={pageSize} value={`${pageSize}`}>
+								<Select.Item key={pageSize} value={String(pageSize)}>
 									{pageSize}
 								</Select.Item>
 							))}

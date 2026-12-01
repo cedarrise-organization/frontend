@@ -89,10 +89,10 @@ export function useDataTable<TData>(props: UseDataTableProps<TData>) {
 			clearOnDefault,
 			debounceMs,
 			history,
+			limitUrlUpdates: { method: "throttle", timeMs: throttleMs },
 			scroll,
 			shallow,
 			startTransition,
-			throttleMs,
 		}),
 		[history, scroll, shallow, throttleMs, debounceMs, clearOnDefault, startTransition]
 	);
@@ -202,8 +202,8 @@ export function useDataTable<TData>(props: UseDataTableProps<TData>) {
 				const processedValue =
 					Array.isArray(value) ? value
 						// eslint-disable-next-line unicorn/no-nested-ternary
-					: typeof value === "string" && /[^a-zA-Z0-9]/.test(value) ?
-						value.split(/[^a-zA-Z0-9]+/).filter(Boolean)
+					: typeof value === "string" && /[^a-z0-9]/i.test(value) ?
+						value.split(/[^a-z0-9]+/i).filter(Boolean)
 					:	[value];
 
 				filters.push({
@@ -232,7 +232,7 @@ export function useDataTable<TData>(props: UseDataTableProps<TData>) {
 				}, {});
 
 				for (const prevFilter of prev) {
-					if (!next.some((filter) => filter.id === prevFilter.id)) {
+					if (next.every((filter) => filter.id !== prevFilter.id)) {
 						filterUpdates[prevFilter.id] = null;
 					}
 				}
