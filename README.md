@@ -17,7 +17,7 @@ The API lives in the separate [backend](https://github.com/cedarrise-organizatio
 
 ## Getting started
 
-You need Node.js LTS and pnpm 12.25.1.
+You need Node.js 24 (see `.nvmrc`) and pnpm 12.25.1.
 
 1. Install dependencies:
 
