@@ -110,7 +110,8 @@ function StudentRecordsTable(props: { program: Program }) {
 				cell: ({ row }) => (
 					<NavLink
 						href={`/admin/dashboard/student-records/${program}/${row.original.id}`}
-						className="font-semibold text-cedar-black transition-colors hover:text-cedar-red"
+						className="font-semibold text-cedar-black capitalize transition-colors
+							hover:text-cedar-red"
 					>
 						{row.original.name}
 					</NavLink>

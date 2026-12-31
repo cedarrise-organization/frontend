@@ -725,6 +725,7 @@ function RecommenderDetailsStepFour() {
 					name="declarationConfirmed"
 					title="Declaration"
 					label="I confirm that the information provided in this registration form is true and accurate."
+					required={true}
 				/>
 			</section>
 		</>

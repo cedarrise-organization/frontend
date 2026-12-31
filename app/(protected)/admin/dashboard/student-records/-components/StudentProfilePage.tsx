@@ -27,6 +27,9 @@ const WIDE_SECTION_NAMES = new Set<string>([
 	"financialSupport",
 ]);
 
+// Mentor and school summary fields shown capitalised in the profile header
+const CAPITALIZED_SUMMARY_KEYS = new Set<string>(["assignedMentor", "mentorName", "currentSchool"]);
+
 const SECTION_ICONS: Record<string, string> = {
 	academicPerformance: "lucide:chart-no-axes-column-increasing",
 	academicProgress: "lucide:chart-no-axes-column-increasing",
@@ -182,7 +185,9 @@ function ProfileHeader(props: { fullName: string; program: Program; summary: Pro
 							<span className="size-1 rounded-full bg-cedar-black/20" />
 							<p className="text-[11px] font-medium text-cedar-black/48">Complete profile</p>
 						</div>
-						<h1 className="text-[22px] font-semibold text-cedar-black lg:text-[28px]">{fullName}</h1>
+						<h1 className="text-[22px] font-semibold text-cedar-black capitalize lg:text-[28px]">
+							{fullName}
+						</h1>
 					</div>
 				</div>
 
@@ -197,8 +202,10 @@ function ProfileHeader(props: { fullName: string; program: Program; summary: Pro
 									{formatLabel(key)}
 								</p>
 								<p
-									className="truncate text-[13px] font-semibold text-cedar-black/85
-										lg:text-[14px]"
+									className={cnMerge(
+										"truncate text-[13px] font-semibold text-cedar-black/85 lg:text-[14px]",
+										CAPITALIZED_SUMMARY_KEYS.has(key) && "capitalize"
+									)}
 								>
 									{formatValue(value)}
 								</p>

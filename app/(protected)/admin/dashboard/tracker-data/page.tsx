@@ -328,11 +328,11 @@ function AshTrackerDataTab(props: { onViewMore: (record: SelectedTrackerRecord) 
 
 	const trackingColumns = useMemo<Array<ColumnDef<AshTrackingRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName),
-			getTextColumn("surname", "SURNAME", (row) => row.surname),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName, true, { capitalize: true }),
+			getTextColumn("surname", "SURNAME", (row) => row.surname, true, { capitalize: true }),
 			getTextColumn("academicSession", "ACADEMIC SESSION", (row) => row.academicSession, false),
 			getTextColumn("term", "TERM", (row) => row.term, false),
-			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false),
+			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false, { capitalize: true }),
 			getTextColumn("mentorName", "ASSIGNED MENTOR", (row) => row.mentorName, false),
 			getActionsColumn(
 				{ kind: "tracking", program: "ash" },
@@ -384,9 +384,11 @@ function AshTrackerDataTab(props: { onViewMore: (record: SelectedTrackerRecord) 
 
 	const exitColumns = useMemo<Array<ColumnDef<AshExitRecord>>>(() => {
 		return [
-			getTextColumn("studentName", "STUDENT NAME", (row) => `${row.firstName} ${row.surname}`),
+			getTextColumn("studentName", "STUDENT NAME", (row) => `${row.firstName} ${row.surname}`, true, {
+				capitalize: true,
+			}),
 			getTextColumn("ageAtExit", "AGE AT EXIT", (row) => row.ageAtExit, false),
-			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false),
+			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false, { capitalize: true }),
 			getTextColumn("classAtExit", "CLASS AT EXIT", (row) => row.classAtExit, false),
 			getTextColumn("durationInProgram", "DURATION IN PROGRAM", (row) => row.durationInProgram, false),
 			getTextColumn("facilitatorName", "FACILITATOR NAME", (row) => row.facilitatorName, false),
@@ -565,7 +567,9 @@ function TacotsTrackerDataTab(props: { onViewMore: (record: SelectedTrackerRecor
 
 	const trackingColumns = useMemo<Array<ColumnDef<TacotsTrackingRecord>>>(() => {
 		return [
-			getTextColumn("fullName", "FULL NAME", (row) => `${row.firstName} ${row.surname}`),
+			getTextColumn("fullName", "FULL NAME", (row) => `${row.firstName} ${row.surname}`, true, {
+				capitalize: true,
+			}),
 			getTextColumn("academicSession", "ACADEMIC SESSION", (row) => row.academicSession, false),
 			getTextColumn("academicTerm", "TERM", (row) => row.academicTerm, false),
 			getTextColumn("region", "REGION", (row) => row.region, false),
@@ -582,7 +586,9 @@ function TacotsTrackerDataTab(props: { onViewMore: (record: SelectedTrackerRecor
 
 	const onboardingColumns = useMemo<Array<ColumnDef<TacotsOnboardingRecord>>>(() => {
 		return [
-			getTextColumn("fullName", "FULL NAME", (row) => `${row.firstName} ${row.surname}`),
+			getTextColumn("fullName", "FULL NAME", (row) => `${row.firstName} ${row.surname}`, true, {
+				capitalize: true,
+			}),
 			getTextColumn("onboardingDate", "ONBOARDING DATE", (row) => row.onboardingDate, false),
 			getTextColumn(
 				"generalHealthStatus",
@@ -614,7 +620,9 @@ function TacotsTrackerDataTab(props: { onViewMore: (record: SelectedTrackerRecor
 
 	const exitColumns = useMemo<Array<ColumnDef<TacotsExitRecord>>>(() => {
 		return [
-			getTextColumn("studentName", "STUDENT NAME", (row) => `${row.firstName} ${row.surname}`),
+			getTextColumn("studentName", "STUDENT NAME", (row) => `${row.firstName} ${row.surname}`, true, {
+				capitalize: true,
+			}),
 			getTextColumn("yearOfExit", "YEAR OF EXIT", (row) => row.yearOfExit, false),
 			getTextColumn(
 				"schoolAttendedDuringProgram",
@@ -992,7 +1000,7 @@ const getTextColumn = <TRecord extends TrackerRecord>(
 	accessorFn: (row: TRecord) => unknown,
 	// eslint-disable-next-line unicorn/prefer-options-parameter -- positional flag shared by ~30 column call sites
 	enableColumnFilter = true,
-	options?: { truncate?: boolean }
+	options?: { capitalize?: boolean; truncate?: boolean }
 ): ColumnDef<TRecord> => {
 	return {
 		accessorFn,
@@ -1000,6 +1008,7 @@ const getTextColumn = <TRecord extends TrackerRecord>(
 			<span
 				className={cnMerge(
 					"text-[14px] text-cedar-black/87",
+					options?.capitalize && "capitalize",
 					options?.truncate && "block max-w-[220px] truncate"
 				)}
 			>
@@ -1316,7 +1325,7 @@ function TrackerDataDetailsDialog(props: {
 								border-cedar-black/10 px-7 pt-7 pb-6 text-left lg:px-10 lg:pt-10"
 						>
 							<div>
-								<DialogAnimated.Title className="text-[22px] text-cedar-black">
+								<DialogAnimated.Title className="text-[22px] text-cedar-black capitalize">
 									{selectedRecord.title}
 								</DialogAnimated.Title>
 								<DialogAnimated.Description className="mt-1 text-[16px] text-cedar-black/79">

@@ -364,12 +364,16 @@ function AshOnlineFormDataTab() {
 			getTextColumn<AshOnlineRegistrationFormRecord>(
 				"childFirstName",
 				"FIRST NAME",
-				(row) => row.childFirstName
+				(row) => row.childFirstName,
+				true,
+				{ capitalize: true }
 			),
 			getTextColumn<AshOnlineRegistrationFormRecord>(
 				"childSurname",
 				"SURNAME",
-				(row) => row.childSurname
+				(row) => row.childSurname,
+				true,
+				{ capitalize: true }
 			),
 			getTextColumn<AshOnlineRegistrationFormRecord>(
 				"childClass",
@@ -381,7 +385,8 @@ function AshOnlineFormDataTab() {
 				"schoolName",
 				"SCHOOL",
 				(row) => row.schoolName,
-				false
+				false,
+				{ capitalize: true }
 			),
 			getTextColumn<AshOnlineRegistrationFormRecord>(
 				"childEmail",
@@ -558,8 +563,8 @@ function AshFormDataTab(props: { onViewMore: (record: SelectedRecord) => void })
 
 	const registrationColumns = useMemo<Array<ColumnDef<AshRegistrationFormRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName),
-			getTextColumn("surname", "SURNAME", (row) => row.surname),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName, true, { capitalize: true }),
+			getTextColumn("surname", "SURNAME", (row) => row.surname, true, { capitalize: true }),
 			getTextColumn("gender", "GENDER", (row) => row.gender, false),
 			getTextColumn("schoolState", "SCHOOL STATE", (row) => row.schoolState, false),
 			getTextColumn("currentClass", "CURRENT CLASS", (row) => row.currentClass, false),
@@ -575,16 +580,20 @@ function AshFormDataTab(props: { onViewMore: (record: SelectedRecord) => void })
 					variant: "select",
 				},
 			},
-			getTextColumn("assignedMentor", "ASSIGNED MENTOR", (row) => row.assignedMentor, false),
+			getTextColumn("assignedMentor", "ASSIGNED MENTOR", (row) => row.assignedMentor, false, {
+				capitalize: true,
+			}),
 			getActionsColumn({ kind: "registration", program: "ash" }, onViewMore),
 		];
 	}, [onViewMore]);
 
 	const feedbackColumns = useMemo<Array<ColumnDef<AshFeedbackFormRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.studentFirstName),
-			getTextColumn("surname", "SURNAME", (row) => row.studentSurname),
-			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.studentFirstName, true, {
+				capitalize: true,
+			}),
+			getTextColumn("surname", "SURNAME", (row) => row.studentSurname, true, { capitalize: true }),
+			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false, { capitalize: true }),
 			getTextColumn("confidenceRating", "CONFIDENCE RATING", (row) => row.confidenceRating, false),
 			getTextColumn(
 				"volunteerSupportRating",
@@ -714,10 +723,10 @@ function TacotsFormDataTab(props: { onViewMore: (record: SelectedRecord) => void
 
 	const recommendationColumns = useMemo<Array<ColumnDef<TacotsRecommendationFormRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName),
-			getTextColumn("surname", "SURNAME", (row) => row.surname),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName, true, { capitalize: true }),
+			getTextColumn("surname", "SURNAME", (row) => row.surname, true, { capitalize: true }),
 			getTextColumn("gender", "GENDER", (row) => row.gender, false),
-			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false),
+			getTextColumn("schoolName", "SCHOOL NAME", (row) => row.schoolName, false, { capitalize: true }),
 			getTextColumn("lastClass", "LAST CLASS", (row) => row.lastClass, false),
 			{
 				accessorFn: (row) => row.adminStatus,
@@ -737,8 +746,10 @@ function TacotsFormDataTab(props: { onViewMore: (record: SelectedRecord) => void
 
 	const feedbackColumns = useMemo<Array<ColumnDef<TacotsFeedbackFormRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.studentFirstName),
-			getTextColumn("surname", "SURNAME", (row) => row.studentSurname),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.studentFirstName, true, {
+				capitalize: true,
+			}),
+			getTextColumn("surname", "SURNAME", (row) => row.studentSurname, true, { capitalize: true }),
 			getTextColumn("parentGuardianPhone", "PARENT/GUARDIAN PHONE", (row) => row.parentPhone, false),
 			getTextColumn("currentSchool", "CURRENT SCHOOL", (row) => row.currentSchool, false),
 			getTextColumn("currentClass", "CURRENT CLASS", (row) => row.currentClass, false),
@@ -866,8 +877,8 @@ function VolunteerFormDataTab(props: { onViewMore: (record: SelectedRecord) => v
 
 	const registrationColumns = useMemo<Array<ColumnDef<VolunteerRegistrationFormRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName),
-			getTextColumn("surname", "SURNAME", (row) => row.surname),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName, true, { capitalize: true }),
+			getTextColumn("surname", "SURNAME", (row) => row.surname, true, { capitalize: true }),
 			getTextColumn("gender", "GENDER", (row) => row.gender, false),
 			getTextColumn("state", "STATE", (row) => row.state, false),
 			getTextColumn("emailAddress", "E-MAIL", (row) => row.emailAddress, false),
@@ -891,8 +902,8 @@ function VolunteerFormDataTab(props: { onViewMore: (record: SelectedRecord) => v
 
 	const feedbackColumns = useMemo<Array<ColumnDef<VolunteerFeedbackFormRecord>>>(() => {
 		return [
-			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName),
-			getTextColumn("surname", "SURNAME", (row) => row.surname),
+			getTextColumn("firstName", "FIRST NAME", (row) => row.firstName, true, { capitalize: true }),
+			getTextColumn("surname", "SURNAME", (row) => row.surname, true, { capitalize: true }),
 			getTextColumn(
 				"programVolunteered",
 				"PROGRAM VOLUNTEERED",
@@ -1027,12 +1038,16 @@ const getTextColumn = <TRecord extends FormRecord>(
 	id: string,
 	label: string,
 	accessorFn: (row: TRecord) => unknown,
-	enableColumnFilter = true
+	// eslint-disable-next-line unicorn/prefer-options-parameter -- positional flag shared by many column call sites
+	enableColumnFilter = true,
+	options?: { capitalize?: boolean }
 ): ColumnDef<TRecord> => {
 	return {
 		accessorFn,
 		cell: ({ row }) => (
-			<p className="text-[14px] text-cedar-black/87">{formatDashboardDetailValue(row.getValue(id))}</p>
+			<p className={cnMerge("text-[14px] text-cedar-black/87", options?.capitalize && "capitalize")}>
+				{formatDashboardDetailValue(row.getValue(id))}
+			</p>
 		),
 		enableColumnFilter,
 		header: ({ column }) => <DataTableColumnHeader column={column} label={label} />,
@@ -1490,7 +1505,7 @@ function FormDataDetailsDialog(props: {
 								border-cedar-black/10 bg-cedar-white px-7 pt-7 pb-6 text-left lg:px-10 lg:pt-10"
 						>
 							<div className="flex flex-col gap-1">
-								<DialogAnimated.Title className="text-[22px] text-cedar-black">
+								<DialogAnimated.Title className="text-[22px] text-cedar-black capitalize">
 									{selectedRecord.title}
 								</DialogAnimated.Title>
 								<DialogAnimated.Description
